@@ -2,7 +2,7 @@
 
 LessonForge is a Rust command-line tool for building interactive e-learning courses. Turn Markdown and local media into lessons with clickable images, branching decisions and graded questions. Publish a single HTML file, a web folder or a SCORM 1.2 package for a learning management system (LMS).
 
-[Download for Windows ARM64](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/LessonForge-Windows-ARM64.zip) · [Download a playable lesson](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/Reading-a-trail-map.html) · [See the build script](examples/build-course.ps1)
+[Windows x64 (Intel and AMD)](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/LessonForge-Windows-x64.zip) · [Windows ARM64](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/LessonForge-Windows-ARM64.zip) · [Download a playable lesson](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/Reading-a-trail-map.html) · [See the build script](examples/build-course.ps1)
 
 ![A learner selecting Pine Lake on the interactive map in the included course](docs/trail-map.png)
 
@@ -16,9 +16,16 @@ LessonForge is a Rust command-line tool for building interactive e-learning cour
 
 ## Install
 
-### Windows on ARM64
+### Windows portable downloads
 
-1. Download the [portable ZIP](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/LessonForge-Windows-ARM64.zip) and choose **Extract All**.
+Choose the ZIP that matches **Settings → System → About → System type** on your PC.
+
+| Processor | Download |
+|---|---|
+| x64-based processor (Intel or AMD) | [LessonForge-Windows-x64.zip](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/LessonForge-Windows-x64.zip) |
+| ARM-based processor (such as Snapdragon) | [LessonForge-Windows-ARM64.zip](https://github.com/ssathvick/lessonforge/releases/download/v0.1.0/LessonForge-Windows-ARM64.zip) |
+
+1. Download the matching ZIP above and choose **Extract All**.
 2. Open the extracted `LessonForge` folder containing `lessonforge.exe`. Open PowerShell in that folder.
 3. Run the commands below. The packaged executable needs no Rust installation.
 
@@ -29,9 +36,9 @@ LessonForge is a Rust command-line tool for building interactive e-learning cour
 
 To try a lesson immediately, open `examples\trail\dist\course.html` in a browser. Choose a trail, inspect three map markers and answer two questions. The [editable course](examples/trail/course.json) contains both routes.
 
-### Build from source on Windows x64, macOS or Linux
+### Build from source on Windows, macOS or Linux
 
-The bundled executable targets Windows ARM64. For another platform, install Git, a [stable Rust toolchain](https://rustup.rs/) with Cargo and your platform's native build tools. Run the following commands in a terminal.
+The executable in a Git clone is the Windows ARM64 build. For a ready-to-run Intel or AMD build, use the x64 ZIP above. To compile for your own machine, install Git, a [stable Rust toolchain](https://rustup.rs/) with Cargo and your platform's native build tools. Run the following commands in a terminal.
 
 ```sh
 git clone https://github.com/ssathvick/lessonforge.git
@@ -42,7 +49,7 @@ lessonforge demo my-trail
 lessonforge -p my-trail preview
 ```
 
-If the shell cannot find `lessonforge`, put Cargo's binary directory on your PATH or run the binary directly from `~/.cargo/bin` (Windows uses `%USERPROFILE%\.cargo\bin` by default). In the PowerShell examples below, replace `.\lessonforge.exe` with `lessonforge` for a Cargo installation. On macOS and Linux, use forward slashes in paths. The packaged release and browser tests were run on Windows ARM64.
+If the shell cannot find `lessonforge`, put Cargo's binary directory on your PATH or run the binary directly from `~/.cargo/bin` (Windows uses `%USERPROFILE%\.cargo\bin` by default). In the PowerShell examples below, replace `.\lessonforge.exe` with `lessonforge` for a Cargo installation. On macOS and Linux, use forward slashes in paths.
 
 ## Build your first course
 
@@ -65,7 +72,7 @@ To try a full course with hotspots and branching, run these commands in the same
 .\lessonforge.exe -p my-trail preview
 ```
 
-On Windows ARM64, create a second example from Markdown and commands with `.\examples\build-course.ps1 -Folder workshop`. This script uses the bundled executable. If PowerShell blocks local scripts, use the individual commands in this guide.
+In either Windows ZIP, create a second example from Markdown and commands with `.\examples\build-course.ps1 -Folder workshop`. This script uses the bundled executable. If PowerShell blocks local scripts, use the individual commands in this guide.
 
 ## Choose an export
 
@@ -155,7 +162,7 @@ Supported extensions include PNG, JPEG, GIF, SVG, WebP, AVIF, MP4, WebM, OGV, MP
 
 LessonForge is an independent tool. Rust handles authoring, validation, file management and publishing. The browser runs HTML, CSS and JavaScript. It does not import or edit proprietary Storyline or Captivate projects. It has no visual timeline editor or screen recorder.
 
-Use these commands at the repository root to compile a local binary and run the Rust tests and linter. The release build is under `target/release/` by default. For a Windows ARM64 build, the optional `.\rebuild.ps1` helper can also refresh the bundled executable. It uses a local toolchain under `%LOCALAPPDATA%\LessonForge\tools` when available, otherwise it uses Cargo on PATH.
+Use these commands at the repository root to compile a local binary and run the Rust tests and linter. The release build is under `target/release/` by default. On Windows, the optional `.\rebuild.ps1` helper can also refresh the bundled executable. It uses a local toolchain under `%LOCALAPPDATA%\LessonForge\tools` when available, otherwise it uses Cargo on PATH.
 
 ```powershell
 cargo build --release --locked
