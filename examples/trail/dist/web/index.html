@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LessonForge</title>
+<style>* { box-sizing:border-box }
+:root {
+  font: 16px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  color-scheme:light;
+}
+body {
+  --paper:#faf9f4; --ink:#102f2a; --copy:#435750; --muted:#52655e;
+  --accent:#145847; --soft:#e7eee7; --line:#d7ded6; --tag:#aa481f; --pin:#be5028;
+  color:var(--ink); background:var(--paper);
+  margin:0; overflow-wrap:anywhere;
+}
+body[data-theme="ocean"] {
+  --paper:#f7f9fc; --ink:#152942; --copy:#3e516a; --muted:#51637d;
+  --accent:#1859a6; --soft:#e2edfb; --line:#d5dfe9; --tag:#1b619e; --pin:#135699;
+}
+body[data-theme="plum"] {
+  --paper:#fcf9fc; --ink:#392140; --copy:#58475b; --muted:#6d5e71;
+  --accent:#723e85; --soft:#f0e6f4; --line:#e5dbe6; --tag:#9d3a60; --pin:#8f3556;
+}
+button, input { font:inherit; color:inherit; accent-color:var(--accent) }
+button { border:0; background:none; cursor:pointer; padding:0; transition:background .16s, color .16s, transform .16s; font-weight:600 }
+button:disabled { opacity:.55; cursor:default }
+button:focus-visible, input:focus-visible, .option:focus-within { outline:3px solid var(--tag); outline-offset:4px }
+svg { flex-shrink:0; vertical-align:middle }
+button svg:not([width]), .stats svg { width:21px;height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+header { border-bottom:1px solid var(--line) }
+.bar,.brand,.progress,#outline,.actions,.stats,.stats span,.eyebrow,.primary,.secondary,.back,.choice,.toggle,.option,.row,.drawer-head { display:flex; align-items:center }
+.bar { width: min(92%,1470px); min-height:84px; gap:26px; margin:auto; padding:12px 0 }
+.brand { color:var(--accent); gap:12px; font-size:21px; font-weight:700; letter-spacing:-.8px; max-width:37% }
+.brand span { color:var(--ink);min-width:0 }
+#course-title { border-left:1px solid var(--line); padding-left:26px; color:var(--muted); font-size:15px; max-width:38% }
+.progress { gap:9px; margin-left:auto; font-size:14px; font-weight:500; white-space:nowrap }
+.ring { width:20px; height:20px; border-radius:50%; background:conic-gradient(var(--accent) var(--amount),var(--line) 0); display:grid; place-items:center }
+.ring:before { content:""; background:var(--paper); width:14px;height:14px; border-radius:50% }
+#outline { gap:10px; padding:9px 15px; font-size:15px; border:1px solid var(--line); border-radius:10px }
+#outline:hover,.secondary:hover,.back:hover { background:var(--soft) }
+#notice { color:#713614; background:#fff0d1; text-align:center; padding:8px 20px }
+main {
+  width:min(86%,1180px); margin:auto; padding:clamp(38px,6vh,85px) 0;
+  min-height:calc(100svh - 85px); display:grid; align-items:center; outline:none;
+}
+.lesson { width:100%; min-width:0 }
+.split { display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1fr); align-items:center; gap:clamp(40px,6vw,96px) }
+.solo,.results { max-width:750px; width:100%; margin:auto }
+.solo.cover { max-width:820px }
+.text { min-width:0 }
+.eyebrow { gap:13px; color:var(--tag); font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; line-height:1.4; margin:0 0 22px }
+.eyebrow:before { content:""; background:currentColor; height:2px; width:31px; flex-shrink:0 }
+h1,h2,p,ul { margin:0 }
+h1,h2,.score { font-family:Georgia, "Times New Roman", serif; font-weight:500; text-wrap:balance; line-height:1.08; letter-spacing:-.038em }
+h1 { font-size:clamp(40px,4.2vw,62px); margin:0 0 22px }
+.cover h1 { font-size:clamp(57px,6.25vw,94px); line-height:1.01; letter-spacing:-.052em; margin-bottom:26px }
+.copy { font-size:clamp(17px,1.32vw,20px); color:var(--copy); text-wrap:pretty; line-height:1.63; white-space:pre-line; margin-top:14px }
+.cover .copy { font-size:clamp(18px,1.46vw,22px); max-width:44ch; line-height:1.62 }
+li+li { margin-top:7px }
+.stats { gap:21px; margin-top:29px; color:var(--muted); font-size:15px; font-weight:500 }
+.stats span { gap:9px }
+.stats span+span { border-left:1px solid var(--line); padding-left:21px }
+.stats svg { color:var(--accent); width:19px;height:19px }
+.actions { gap:25px; margin-top:32px; flex-wrap:wrap }
+.cover .actions { margin-top:40px }
+.primary,.secondary,.back { padding:14px 24px; border-radius:10px; gap:20px; justify-content:center; min-height:52px; font-size:16px }
+.primary { color:#fff; background:var(--accent) }
+.primary:not(:disabled):hover { transform:translateY(-2px); background:var(--ink) }
+.cover .primary { padding:17px 27px; font-size:17px; gap:27px }
+.secondary { border:1px solid var(--line) }
+.back { font-weight:500; padding:12px 10px; gap:10px }
+.back svg { transform:rotate(180deg) }
+.visual { position:relative; width:fit-content; max-width:100%; justify-self:center; align-self:center; grid-area:1 / 2 }
+.visual img, .visual video {
+  width:100%; max-height: min(72vh,650px); display:block; border-radius:22px; object-fit:contain;
+}
+.visual:has(img) { width:100%; max-width:calc(var(--ratio, 1) * min(72vh, 650px)) }
+.visual img { width:100%; max-height:none }
+.visual:has(video) { width:100% }
+audio { display:block; margin-top:24px; width:100% }
+.panels,.choices,fieldset.quiz { display:grid; gap:12px; margin:25px 0 0 }
+.panel { border-bottom:1px solid var(--line) }
+.panels { gap:0; border-top:1px solid var(--line) }
+.toggle,.choice,.row { gap:15px; width:100%; padding:17px 3px; font-size:18px; text-align:left }
+.toggle:after { content:"+"; margin-left:auto; font-size:25px; line-height:1; font-weight:400 }
+.toggle[aria-expanded="true"]:after { content:"−" }
+.toggle:hover,.toggle[aria-expanded="true"] { color:var(--tag) }
+.explain { padding:0 0 20px; font-size:17px; color:var(--copy); white-space:pre-line }
+.num,.pin { width:30px; height:30px; flex-shrink:0; border-radius:50%; display:grid; place-items:center; color:var(--accent); background:var(--soft); font-size:15px; font-weight:600 }
+.pin { position:absolute; width:40px; height:40px; color:#fff; font-size:17px; background:var(--pin); border:3px solid white; box-shadow:0 3px 14px #1a262950; transform:translate(-50%,-50%) }
+.pin:hover,.pin[aria-pressed="true"] { background:var(--ink); transform:translate(-50%,-50%) scale(1.14) }
+.toggle[aria-expanded="true"] .num { background:var(--pin);color:white }
+.choice,.option { padding:17px 21px; border:1px solid var(--line); border-radius:12px; background:#fff; font-size:17px }
+.choice { justify-content:space-between }
+.choice:hover:not(:disabled),.selected,.option:has(input:enabled):hover,.option:has(input:enabled:checked) { border-color:var(--accent); background:var(--soft) }
+.muted { font-size:16px;color:var(--muted) }
+fieldset.quiz { border:none; padding:0; margin-top:20px; min-width:0 }
+legend { padding:0; margin-bottom:16px }
+.option { gap:15px; cursor:pointer }
+.option:has(input:disabled) { cursor:default }
+.option input { width:20px; height:20px; flex-shrink:0; margin:0 }
+.option small { margin-left:auto; white-space:nowrap; font-weight:600 }
+.correct { color:#164e3c; border-color:#8fbd9c; background:#e1f1e6 }
+.wrong { color:#82341b; border-color:#e5b69b; background:#fceddf }
+.feedback { margin:18px 0; padding:18px 22px; border-radius:12px; outline:none; font-size:17px }
+.results { text-align:center }
+.results .eyebrow,.results .actions { justify-content:center }
+.results .eyebrow:before { display:none }
+.results .muted {margin-top:12px}
+.score { color:var(--accent); font-size:96px; margin:24px 0 }
+dialog { inset:0 0 0 auto; margin:0; padding:30px; background:var(--paper); color:var(--ink); width:min(450px,96%); height:100%; max-height:100%; border:0 }
+dialog::backdrop { background:#10251f55 }
+.drawer-head { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:14px }
+h2 { font-size:33px }
+#close { width:42px;height:42px; font-size:27px; font-weight:400 }
+.row { font-size:16px; padding:13px 12px; line-height:1.3; border-radius:10px }
+.row[aria-current],.row:not(:disabled):hover { background:var(--soft) }
+.row[aria-current] .num { color:#fff; background:var(--accent) }
+#contents p,#restart { margin-top:24px }
+@media (max-width:1000px) {
+  main { width:90% } .split { gap:34px }
+  .bar { gap:17px } #course-title { padding-left:17px;max-width:28% }
+}
+@media (max-width:800px) {
+  .bar { min-height:68px; gap:14px; width:90% }
+  .brand { font-size:18px; gap:9px; max-width:48% }
+  .brand svg { width:31px; height:31px }
+  #course-title,#outline span { display:none }
+  #outline { padding:9px }
+  .progress { font-size:13px; gap:6px }
+  .ring { width:16px;height:16px } .ring:before{ width:11px;height:11px }
+  main { max-width:580px; padding:28px 0 42px; min-height:calc(100svh - 69px) }
+  .split { display:flex; flex-direction:column; gap:30px; align-items:stretch }
+  .visual { order:-1; align-self:center; max-width:100% }
+  .visual img,.visual video { border-radius:16px }
+  .visual:has(img) { max-width:calc(var(--ratio,1) * 60vh) }
+  .cover .visual:has(img) { max-width:100% }
+  .cover .visual img { width:100%; height:clamp(200px,31vh,340px); object-fit:contain }
+  .cover .visual img[data-file="ridge.svg"] { object-fit:cover; object-position:50% 47% }
+  .eyebrow { margin-bottom:12px; font-size:12px }
+  h1,.cover h1 { font-size:clamp(37px,8vw,52px); margin-bottom:17px }
+  .cover h1 { font-size:clamp(44px,10.5vw,66px) }
+  .copy,.cover .copy { font-size:17px; line-height:1.54 }
+  .stats { margin-top:20px; font-size:14px }
+  .actions,.cover .actions { margin-top:24px; gap:14px }
+  .choice,.option { padding:14px; font-size:16px; gap:10px }
+  .primary,.secondary,.cover .primary { padding:14px 18px; font-size:16px; gap:15px }
+  .pin { width:36px;height:36px }
+  .option small { font-size:12px }
+}
+@media (max-width:390px) { .ring {display:none} .bar { gap:9px } .brand {font-size:16px} .progress {font-size:12px} }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important } }
+</style>
+</head>
+<body data-mode="web" data-key="81045a0f1b0ee282e427">
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path fill="#fff" d="M8 11Q15 11 19 15V30Q15 26 8 26ZM32 11Q25 11 21 15V30Q25 26 32 26Z"/></svg><span id="brand"></span></div>
+  <span id="course-title"></span>
+  <div class="progress"><span class="ring"></span><span id="percent"></span></div>
+  <button id="outline" aria-haspopup="dialog" aria-label="Course outline"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6H21M8 12H21M8 18H21M3 6h.4M3 12h.4M3 18h.4"/></svg><span>Outline</span></button>
+</div></header>
+<div id="notice" role="status" hidden></div>
+<main id="main" tabindex="-1"></main>
+<dialog id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-head"><h2 id="drawer-title">Course outline</h2><button aria-label="Close outline" id="close">×</button></div>
+  <nav id="contents"></nav>
+  <button id="restart" class="secondary">Start over</button>
+</dialog>
+<noscript>Enable JavaScript to take this course.</noscript>
+<script type="application/json" id="course-data">{"brand":"Field Notes","lang":"en","pages":[{"alt":"An illustrated mountain valley with a winding trail above a blue lake and a snow-capped peak on the far ridge.","body":"Follow a trail from the lakeshore to a mountain lookout. Learn to read map symbols, picture the terrain and compare two routes.","id":"welcome","image":"ridge.svg","kind":"slide","label":"Outdoor skills  /  01","title":"Reading a trail map"},{"alt":"Map of Pine Lake with a dashed trail around the eastern shore and a triangular lookout on the northeast ridge.","body":"Select the numbered markers to see how a map turns a landscape into lines and symbols.","id":"key","image":"map.svg","items":[{"label":"Pine Lake","point":[29.0,54.0],"value":"The blue shape marks the lake. Its curved shoreline gives you a landmark you can match to the view."},{"label":"The trail","point":[56.0,66.0],"value":"On this map, the dashed orange line traces the trail. The fork splits into a ridge route and a lakeside route."},{"label":"The lookout","point":[82.0,29.0],"value":"The black triangle marks the lookout. Both routes meet just below it."}],"kind":"hotspots","label":"The map key","title":"Find your bearings"},{"alt":"Brown contour lines lie close together on the ridge and farther apart by the lakeshore.","body":"A contour joins points at the same elevation. On this map, each step from one contour to the next represents 20 metres. Open both panels to compare the slopes.","id":"contours","image":"map.svg","items":[{"label":"Closely spaced contours","value":"Look near the lookout. Crossing many lines over a short distance means the ground rises or falls sharply."},{"label":"Widely spaced contours","value":"Look near the south shore. The same change in elevation takes a longer horizontal distance, so the slope is gentler."}],"kind":"reveal","label":"Reading elevation","title":"How steep is the climb?"},{"alt":"The trail divides at the southeast edge of Pine Lake. One route follows the shore and the other curves east.","body":"Both paths reach the lookout. Choose a route below to see where the trail climbs.","id":"fork","image":"map.svg","items":[{"label":"Follow the lakeshore","value":"lake"},{"label":"Climb the ridge","value":"ridge"}],"kind":"branch","label":"At the fork","title":"Which trail will you trace?"},{"alt":"The inner path runs north beside the lake before turning toward the lookout.","body":"The trail follows the east shore of Pine Lake, crossing few contours at first. It then turns uphill and crosses several close together. Most of the climb comes near the end.","id":"lake","image":"map.svg","kind":"slide","label":"Lakeshore route","next":"spacing","title":"A gentle start"},{"alt":"The outer path curves east across the hillside before turning north and west toward the lookout.","body":"The trail turns east and cuts across the contours before bending north. You gain elevation earlier on this route. Compare the spacing between lines on the two sides of the fork.","id":"ridge","image":"map.svg","kind":"slide","label":"Ridge route","title":"An earlier climb"},{"correct":[1],"feedback":"With a fixed contour interval, closer lines mean the same change in height over a shorter horizontal distance.","id":"spacing","kind":"quiz","options":["Where the contour lines are closest together","Where the contour lines are farthest apart","Where the trail runs beside water"],"title":"Where is the slope steepest?"},{"correct":[1,2],"feedback":"The triangle marks the lookout, the dashed line shows the trail and the blue shape is Pine Lake.","id":"symbols","kind":"quiz","options":["The triangle marks the lookout.","The dashed line marks the trail.","The blue shape marks a ridge."],"title":"Which two symbols match this map?"}],"pass":80,"theme":"forest","title":"Reading a trail map"}</script>
+<script>(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const course = JSON.parse($('course-data').textContent);
+const pages = course.pages, end = pages.length;
+const key = document.body.dataset.key;
+const storageKey = 'lessonforge/' + location.pathname + '/' + key;
+const lmsMode = document.body.dataset.mode === 'scorm';
+const ids = new Map(pages.map((p, i) => [p.id, i]));
+ids.set('end', end);
+const nextId = i => pages[i].next ? ids.get(pages[i].next) : i + 1;
+const targets = i => pages[i].kind === 'branch' ? pages[i].items.map(x => ids.get(x.value)) : [nextId(i)];
+const two = n => String(n).padStart(2,'0');
+const mask = values => values.reduce((bits, n) => bits | (1 << (n-1)), 0);
+const expected = i => mask(pages[i].correct);
+const steps = Array(end+1).fill(0), shortest=steps.slice(), questions = steps.slice(), minimum = steps.slice();
+for (let i=end-1; i>=0; --i) {
+  const links = targets(i);
+  const isQuiz = Number(pages[i].kind === 'quiz');
+  steps[i] = 1 + Math.max(...links.map(j => steps[j]));
+  shortest[i] = 1 + Math.min(...links.map(j => shortest[j]));
+  questions[i] = isQuiz + Math.max(...links.map(j => questions[j]));
+  minimum[i] = isQuiz + Math.min(...links.map(j => minimum[j]));
+}
+document.title = course.title;
+document.documentElement.lang = course.lang;
+document.body.dataset.theme = course.theme;
+$('brand').textContent = course.brand;
+$('course-title').textContent = course.title;
+
+function node(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+function button(label, cls, fn) {
+  const el = node('button', cls, label);
+  el.type = 'button';
+  el.addEventListener('click', fn);
+  return el;
+}
+function icon(d) {
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(ns,'path');
+  path.setAttribute('d',d);
+  svg.append(path);
+  return svg;
+}
+const arrow = () => icon('M4 12h16m-7-7 7 7-7 7');
+function primary(text,fn) {
+  const el=button(text,'primary',fn);
+  el.append(arrow());
+  return el;
+}
+function warn(text) {
+  $('notice').hidden=false;
+  $('notice').textContent=text;
+}
+function discovery(w) {
+  for (let i=0; w && i<16; i++) {
+    try {
+      if (w.API && typeof w.API.LMSInitialize === 'function') return w.API;
+      if (w === w.parent) break;
+      w=w.parent;
+    } catch { break; }
+  }
+}
+let api, finished=false, started=Date.now(), priorStatus='';
+const ok = value => String(value).toLowerCase()==='true';
+function lms(method,...args) {
+  try {
+    const result=api[method](...args);
+    if (method!=='LMSGetValue' && !ok(result)) throw Error(method);
+    return result;
+  } catch {
+    warn('The LMS could not save your progress. Keep this tab open and check your connection.');
+  }
+}
+function connect() {
+  api=discovery(window)||discovery(window.opener);
+  if (!api || !ok(lms('LMSInitialize',''))) {
+    api=null;
+    warn('No LMS connection. You can preview this course, but scores will not be reported.');
+    return;
+  }
+  priorStatus=lms('LMSGetValue','cmi.core.lesson_status')||'';
+  return lms('LMSGetValue','cmi.suspend_data');
+}
+const blank=()=>({route:[0],at:0,answers:{},done:false});
+function restore(raw) {
+  if (!raw) return blank();
+  try {
+    // Store only decisions and submitted answers. Infer all linear pages.
+    const [version,count,at,events,done] = JSON.parse(raw);
+    if (version!==key || !Number.isInteger(count) || count<1 || count>end ||
+        !Number.isInteger(at) || at<0 || at>count || typeof done!=='boolean' ||
+        (at===count && !done) || !Array.isArray(events)) return blank();
+    const out=blank();
+    out.at=at; out.done=done;
+    let cursor=0;
+    for (let k=0;k<count;k++) {
+      const i=out.route[k], p=pages[i];
+      const hasNext=k+1<count || done;
+      if (p.kind==='quiz') {
+        const answer=events[cursor++];
+        if (!Number.isInteger(answer) || answer<0 || answer>=2**p.options.length || (!answer && hasNext)) return blank();
+        if (answer) out.answers[i]=answer;
+      }
+      if (hasNext) {
+        const j=p.kind==='branch' ? targets(i)[events[cursor++]] : nextId(i);
+        if (k+1<count && j<end) out.route.push(j);
+        else if (j!==end || k+1<count) return blank();
+      }
+    }
+    return out;
+  } catch { return blank(); }
+}
+function encoded() {
+  const events=[];
+  state.route.forEach((i,k)=>{
+    if (pages[i].kind==='quiz') events.push(state.answers[i]||0);
+    if (pages[i].kind==='branch' && (k+1<state.route.length || state.done))
+      events.push(targets(i).indexOf(state.route[k+1]??end));
+  });
+  return JSON.stringify([key,state.route.length,state.at,events,state.done]);
+}
+function readWeb() {
+  try { return localStorage.getItem(storageKey); } catch { return null; }
+}
+let state=restore(lmsMode?connect():readWeb());
+const here=()=>state.route[state.at]??end;
+function score() {
+  const graded=state.route.filter(i=>pages[i].kind==='quiz');
+  const right=graded.filter(i=>state.answers[i]===expected(i)).length;
+  const total=graded.length;
+  const pct=total?Math.round(100*right/total):100;
+  return {total,right,pct,pass:pct>=course.pass};
+}
+function save() {
+  const data=encoded();
+  if (!lmsMode) {
+    try { localStorage.setItem(storageKey,data); }
+    catch { warn('This browser is blocking local storage. Your place will be lost when you close the course.'); }
+    return;
+  }
+  if (!api || finished) return;
+  const set=(field,value)=>lms('LMSSetValue','cmi.core.'+field,String(value));
+  if (data.length<=4096) lms('LMSSetValue','cmi.suspend_data',data);
+  else {
+    lms('LMSSetValue','cmi.suspend_data','');
+    warn('This attempt is too large for SCORM 1.2 resume data. Complete it in this session.');
+  }
+  set('lesson_location',pages[here()]?.id??'end');
+  const priorPass=['passed','completed'].includes(priorStatus);
+  if (state.done && !priorPass) {
+    const result=score();
+    if (result.total) {
+      set('score.min',0);
+      set('score.max',100);
+      set('score.raw',result.pct);
+    }
+    const status=result.total?(result.pass?'passed':'failed'):'completed';
+    if (ok(set('lesson_status',status))) priorStatus=status;
+  } else if (!priorPass && !state.done && priorStatus!=='incomplete') {
+    if (ok(set('lesson_status','incomplete'))) priorStatus='incomplete';
+  }
+  set('exit',state.done?'':'suspend');
+  lms('LMSCommit','');
+}
+window.addEventListener('pagehide',()=>{
+  if (!api || finished) return;
+  const t=Math.floor((Date.now()-started)/10);
+  const duration=String(Math.floor(t/360000)).padStart(4,'0')+':'+two(Math.floor(t/6000)%60)+':'+two(Math.floor(t/100)%60)+'.'+two(t%100);
+  lms('LMSSetValue','cmi.core.session_time',duration);
+  save();
+  lms('LMSFinish','');
+  finished=true;
+});
+window.addEventListener('pageshow',event=>{
+  if (lmsMode && event.persisted && finished) {
+    started=Date.now(); finished=false; connect(); save();
+  }
+});
+function go(at) {
+  state.at=at;
+  show();
+}
+function forward(j) {
+  const k=state.at+1;
+  if (state.done && state.route[k]!==j && !(j===end && k===state.route.length)) return;
+  if (state.route[k]!==j) {
+    state.route=state.route.slice(0,k);
+    for (const id of Object.keys(state.answers)) {
+      if (!state.route.includes(Number(id))) delete state.answers[id];
+    }
+    if (j===end) state.done=true;
+    else state.route.push(j);
+  }
+  go(k);
+}
+function restart() {
+  state=blank();
+  $('drawer').close();
+  show();
+}
+$('restart').onclick=()=>{
+  if (confirm('Start again and clear your answers for this attempt?')) restart();
+};
+$('close').onclick=()=>$('drawer').close();
+$('outline').onclick=()=>{
+  const nav=$('contents');
+  nav.replaceChildren();
+  function row(i,k,locked) {
+    const link=button(i===end?'Results':pages[i].title,'row',()=>{
+      $('drawer').close(); go(k);
+    });
+    link.prepend(node('span','num',i===end?'✓':two(k+1)));
+    if (k===state.at) link.setAttribute('aria-current','step');
+    link.disabled=locked;
+    nav.append(link);
+  }
+  state.route.forEach((i,k)=>row(i,k,false));
+  let i=state.route.at(-1), k=state.route.length;
+  if (state.done) row(end,k,false);
+  else {
+    while (pages[i].kind!=='branch' && nextId(i)!==end) {
+      i=nextId(i); row(i,k++,true);
+    }
+    if (pages[i].kind==='branch') nav.append(node('p','muted','Choose a route to see the following pages.'));
+  }
+  $('drawer').showModal();
+};
+function bodyText(parent,text) {
+  for (const paragraph of (text||'').split(/\n\s*\n/)) {
+    if (!paragraph.trim()) continue;
+    let list,block;
+    for (const line of paragraph.split('\n')) {
+      if (/^[-*] /.test(line)) {
+        if (!list) { list=node('ul','copy'); parent.append(list); }
+        list.append(node('li','',line.slice(2))); block=null;
+      } else {
+        if (!block) { block=node('p','copy');parent.append(block); }
+        block.textContent+=(block.textContent?'\n':'')+line;list=null;
+      }
+    }
+  }
+}
+const source = name => course.embedded?.[name] || 'media/'+name;
+function media(p) {
+  const frame=node('div','visual');
+  let el;
+  if (p.image) {
+    el=node('img');
+    el.onload=()=>frame.style.setProperty('--ratio',el.naturalWidth/el.naturalHeight);
+    el.dataset.file=p.image;
+    el.src=source(p.image); el.alt=p.alt;
+  } else if (p.video) {
+    el=node('video'); el.controls=true; el.playsInline=true;
+    el.src=source(p.video);
+    if (p.captions) {
+      const t=node('track');t.kind='captions';t.srclang=course.lang;
+      t.src=source(p.captions); t.default=true;el.append(t);
+    }
+  } else return null;
+  el.onerror=()=>warn('This browser could not display a media file. Check the file and format.');
+  frame.append(el);
+  return frame;
+}
+function panels(p,copy,frame) {
+  const group=node('div','panels'), panelButtons=[], pins=[];
+  const select=index=>{
+    panelButtons.forEach((b,k)=>{
+      const active=k===index;
+      b.setAttribute('aria-expanded',String(active));
+      b.nextElementSibling.hidden=!active;
+      if (pins[k]) pins[k].setAttribute('aria-pressed',String(active));
+    });
+  };
+  p.items.forEach((item,k)=>{
+    const panel=node('div','panel');
+    const b=button(item.label,'toggle',()=>select(b.getAttribute('aria-expanded')==='true'?-1:k));
+    b.setAttribute('aria-controls','panel-'+k);
+    if (item.point) {
+      b.prepend(node('span','num',k+1));
+      const pin=button(String(k+1),'pin',()=>{
+        select(k);
+        if (b.nextElementSibling.getBoundingClientRect().bottom>innerHeight) b.scrollIntoView({block:'center'});
+      });
+      pin.setAttribute('aria-label',item.label);
+      pin.setAttribute('aria-controls','panel-'+k);
+      pin.style.left=item.point[0]+'%'; pin.style.top=item.point[1]+'%';
+      frame.append(pin);pins.push(pin);
+    }
+    panelButtons.push(b);
+    const desc=node('div','explain',item.value);
+    desc.id='panel-'+k;
+    panel.append(b,desc);group.append(panel);
+  });
+  select(-1);copy.append(group);
+}
+function choices(p,copy) {
+  const links=node('div','choices');
+  for (const opt of p.items) {
+    const j=ids.get(opt.value);
+    const b=button(opt.label,'choice',()=>forward(j));
+    b.append(arrow());
+    if (j===(state.route[state.at+1]??(state.done?end:null))) b.classList.add('selected');
+    else if (state.done) b.disabled=true;
+    links.append(b);
+  }
+  copy.append(links);
+}
+function quiz(p,i,copy,controls) {
+  const multi=p.correct.length>1;
+  const selected=state.answers[i]||0;
+  const form=node('fieldset','quiz');
+  form.append(node('legend','muted',multi?'Select all that apply.':'Select one answer.'));
+  const inputs=[];
+  const submit=primary('Check answer',()=>{
+    const picked=mask(inputs.flatMap((input,k)=>input.checked?[k+1]:[]));
+    if (!picked) return;
+    state.answers[i]=picked;
+    show();
+    $('feedback').focus();
+  });
+  submit.disabled=true;
+  p.options.forEach((text,k)=>{
+    const opt=node('label','option');
+    const field=node('input');
+    field.type=multi?'checkbox':'radio'; field.name='answer';
+    field.checked=Boolean(selected&(1<<k));
+    field.disabled=Boolean(selected);
+    field.onchange=()=>{submit.disabled=!inputs.some(x=>x.checked);};
+    inputs.push(field);
+    opt.append(field,node('span','',text));
+    if (selected) {
+      if (p.correct.includes(k+1)) {
+        opt.classList.add('correct');
+        opt.append(node('small','',field.checked?'Correct':'Missed'));
+      } else if (field.checked) {
+        opt.classList.add('wrong');
+        opt.append(node('small','','Incorrect'));
+      }
+    }
+    form.append(opt);
+  });
+  copy.append(form);
+  if (selected) {
+    const right=selected===expected(i);
+    const response=node('div','feedback '+(right?'correct':'wrong'));
+    response.id='feedback';response.tabIndex=-1;
+    response.append(node('strong','',right?'Correct. ':'Not quite. '),document.createTextNode(p.feedback||'The correct answers are highlighted above.'));
+    copy.append(response);
+  } else controls.append(submit);
+}
+function results(main) {
+  const {right,total,pass,pct}=score();
+  const box=node('section','results');
+  box.append(node('div','eyebrow',course.title));
+  box.append(node('h1','',total?(pass?'You passed':'Keep practising'):'Course complete'));
+  if (total) {
+    box.append(node('div','score',pct+'%'));
+    box.append(node('p','copy',right+' of '+total+' correct. Passing score: '+course.pass+'%.'));
+  } else box.append(node('p','copy','You’ve reached the end of this lesson.'));
+  if (api && pass) box.append(node('p','muted','You can now close this window to return to your LMS.'));
+  const row=node('div','actions');
+  row.append(button(total?'Review answers':'Review lesson','secondary',()=>go(total?state.route.findIndex(i=>pages[i].kind==='quiz'):0)));
+  row.append(primary(pass?'Start again':'Try again',restart));
+  box.append(row);
+  main.append(box);
+}
+function coverInfo(copy) {
+  const stats=node('div','stats');
+  const size=steps[0]===shortest[0]?steps[0]:shortest[0]+'–'+steps[0];
+  const length=node('span','',size+' '+(steps[0]===1?'page':'pages'));
+  length.prepend(icon('M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'));
+  stats.append(length);
+  if (questions[0]) {
+    const count=minimum[0]===questions[0]?questions[0]:minimum[0]+'–'+questions[0];
+    const quiz=node('span','',count+(count===1?' question':' questions'));
+    quiz.prepend(icon('M9 5H5v16h14V5h-4 M9 3h6v4H9Z M9 14l2 2 4-5'));
+    stats.append(quiz);
+  }
+  copy.append(stats);
+}
+function show() {
+  const main=$('main'), i=here(), p=pages[i];
+  const progress=state.done?100:Math.floor(100*state.at/(state.at+steps[i]));
+  document.querySelector('.ring').style.setProperty('--amount',progress+'%');
+  $('percent').textContent=progress+'% complete';
+  main.replaceChildren();
+  if (i===end) results(main);
+  else {
+    const cover=i===0&&p.kind==='slide';
+    const frame=media(p);
+    const section=node('section','lesson '+(frame?'split ':'solo ')+(cover?'cover ':'')+p.kind);
+    const copy=node('div','text');
+    section.append(copy);
+    if (frame) section.append(frame);
+    const labels={slide:cover?'Course introduction':'Lesson '+two(state.at+1),branch:'Choose your path',
+      hotspots:'Explore the image',reveal:'Explore',quiz:'Knowledge check'};
+    copy.append(node('div','eyebrow',p.label||labels[p.kind]),node('h1','',p.title));
+    bodyText(copy,p.body);
+    if (p.audio) {
+      const sound=node('audio'); sound.controls=true;sound.src=source(p.audio);
+      sound.onerror=()=>warn('Audio could not be played. Check the file and format.');
+      copy.append(sound);
+    }
+    const controls=node('div','actions');
+    if (state.at>0) {
+      const back=button('Back','back',()=>go(state.at-1));
+      back.prepend(arrow());controls.append(back);
+    }
+    if (cover) coverInfo(copy);
+    if (p.kind==='branch') choices(p,copy);
+    if (p.kind==='reveal'||p.kind==='hotspots') panels(p,copy,frame);
+    if (p.kind==='quiz') quiz(p,i,copy,controls);
+    if (p.kind!=='branch' && (p.kind!=='quiz'||state.answers[i])) {
+      const j=nextId(i);
+      const label=j===end?(state.done?'See results':'Finish course'):cover?'Start lesson':'Continue';
+      controls.append(primary(label,()=>forward(j)));
+    }
+    if (controls.childElementCount) copy.append(controls);
+    main.append(section);
+  }
+  window.scrollTo(0,0);
+  main.focus({preventScroll:true});
+  save();
+}
+show();
+})();
+</script>
+</body>
+</html>

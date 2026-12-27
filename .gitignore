@@ -1,0 +1,18 @@
+# Local build and test tools
+/target/
+/node_modules/
+*.pdb
+*.tmp
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Working courses created by the README commands
+/intro/
+/workshop/
+/workshop-notes/
+/my-trail/
+/paths/
+/feedback-course/
+/trail-demo/

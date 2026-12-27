@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LessonForge</title>
+<style>{{css}}</style>
+</head>
+<body data-mode="{{mode}}" data-key="{{key}}">
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path fill="#fff" d="M8 11Q15 11 19 15V30Q15 26 8 26ZM32 11Q25 11 21 15V30Q25 26 32 26Z"/></svg><span id="brand"></span></div>
+  <span id="course-title"></span>
+  <div class="progress"><span class="ring"></span><span id="percent"></span></div>
+  <button id="outline" aria-haspopup="dialog" aria-label="Course outline"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6H21M8 12H21M8 18H21M3 6h.4M3 12h.4M3 18h.4"/></svg><span>Outline</span></button>
+</div></header>
+<div id="notice" role="status" hidden></div>
+<main id="main" tabindex="-1"></main>
+<dialog id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-head"><h2 id="drawer-title">Course outline</h2><button aria-label="Close outline" id="close">×</button></div>
+  <nav id="contents"></nav>
+  <button id="restart" class="secondary">Start over</button>
+</dialog>
+<noscript>Enable JavaScript to take this course.</noscript>
+<script type="application/json" id="course-data">{{course}}</script>
+<script>{{js}}</script>
+</body>
+</html>

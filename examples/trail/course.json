@@ -1,0 +1,93 @@
+{
+  "title": "Reading a trail map",
+  "brand": "Field Notes",
+  "pass": 80,
+  "theme": "forest",
+  "lang": "en",
+  "pages": [
+    {
+      "id": "welcome",
+      "kind": "slide",
+      "label": "Outdoor skills  /  01",
+      "title": "Reading a trail map",
+      "body": "Follow a trail from the lakeshore to a mountain lookout. Learn to read map symbols, picture the terrain and compare two routes.",
+      "image": "ridge.svg",
+      "alt": "An illustrated mountain valley with a winding trail above a blue lake and a snow-capped peak on the far ridge."
+    },
+    {
+      "id": "key",
+      "kind": "hotspots",
+      "label": "The map key",
+      "title": "Find your bearings",
+      "body": "Select the numbered markers to see how a map turns a landscape into lines and symbols.",
+      "image": "map.svg",
+      "alt": "Map of Pine Lake with a dashed trail around the eastern shore and a triangular lookout on the northeast ridge.",
+      "items": [
+        {"label":"Pine Lake","value":"The blue shape marks the lake. Its curved shoreline gives you a landmark you can match to the view.","point":[29,54]},
+        {"label":"The trail","value":"On this map, the dashed orange line traces the trail. The fork splits into a ridge route and a lakeside route.","point":[56,66]},
+        {"label":"The lookout","value":"The black triangle marks the lookout. Both routes meet just below it.","point":[82,29]}
+      ]
+    },
+    {
+      "id": "contours",
+      "kind": "reveal",
+      "label": "Reading elevation",
+      "title": "How steep is the climb?",
+      "body": "A contour joins points at the same elevation. On this map, each step from one contour to the next represents 20 metres. Open both panels to compare the slopes.",
+      "image": "map.svg",
+      "alt": "Brown contour lines lie close together on the ridge and farther apart by the lakeshore.",
+      "items":[
+        {"label":"Closely spaced contours","value":"Look near the lookout. Crossing many lines over a short distance means the ground rises or falls sharply."},
+        {"label":"Widely spaced contours","value":"Look near the south shore. The same change in elevation takes a longer horizontal distance, so the slope is gentler."}
+      ]
+    },
+    {
+      "id": "fork",
+      "kind": "branch",
+      "label": "At the fork",
+      "title": "Which trail will you trace?",
+      "body": "Both paths reach the lookout. Choose a route below to see where the trail climbs.",
+      "image": "map.svg",
+      "alt": "The trail divides at the southeast edge of Pine Lake. One route follows the shore and the other curves east.",
+      "items":[
+        {"label":"Follow the lakeshore","value":"lake"},
+        {"label":"Climb the ridge","value":"ridge"}
+      ]
+    },
+    {
+      "id":"lake",
+      "kind":"slide",
+      "label":"Lakeshore route",
+      "title":"A gentle start",
+      "body":"The trail follows the east shore of Pine Lake, crossing few contours at first. It then turns uphill and crosses several close together. Most of the climb comes near the end.",
+      "image":"map.svg",
+      "alt":"The inner path runs north beside the lake before turning toward the lookout.",
+      "next":"spacing"
+    },
+    {
+      "id":"ridge",
+      "kind":"slide",
+      "label":"Ridge route",
+      "title":"An earlier climb",
+      "body":"The trail turns east and cuts across the contours before bending north. You gain elevation earlier on this route. Compare the spacing between lines on the two sides of the fork.",
+      "image":"map.svg",
+      "alt":"The outer path curves east across the hillside before turning north and west toward the lookout."
+    },
+    {
+      "id":"spacing",
+      "kind":"quiz",
+      "title":"Where is the slope steepest?",
+      "options":["Where the contour lines are closest together","Where the contour lines are farthest apart","Where the trail runs beside water"],
+      "correct":[1],
+      "feedback":"With a fixed contour interval, closer lines mean the same change in height over a shorter horizontal distance."
+    },
+    {
+      "id":"symbols",
+      "kind":"quiz",
+      "title":"Which two symbols match this map?",
+      "options":["The triangle marks the lookout.","The dashed line marks the trail.","The blue shape marks a ridge."],
+      "correct":[1,2],
+      "feedback":"The triangle marks the lookout, the dashed line shows the trail and the blue shape is Pine Lake."
+    }
+  ]
+}
